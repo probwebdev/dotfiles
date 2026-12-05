@@ -31,6 +31,7 @@
           "Azure/kubelogin"
           "hashicorp/tap"
           "anomalyco/tap"
+          "stablyai/orca"
         ];
         brews = [
           "xz"
@@ -38,12 +39,11 @@
           "pinentry-mac"
           "kubernetes-cli"
           "k9s"
-          "herdr"
           "azure-cli"
           "azure-functions-core-tools@4"
           "Azure/kubelogin/kubelogin"
           "hashicorp/tap/terraform"
-          "anomalyco/tap/opencode"
+          "anomalyco/tap/opencode-v2"
         ];
         casks = [
           "affinity"
@@ -55,7 +55,9 @@
           "chatgpt"
           "codex"
           "copilot-cli"
+          "rex-app"
           "herdr-app"
+          "stablyai/orca/orca"
           "docker-desktop"
           "devtoys"
           "1password"
@@ -117,6 +119,7 @@
             "Azure/kubelogin"
             "hashicorp/tap"
             "anomalyco/tap"
+            "stablyai/orca"
           ];
         };
       };
