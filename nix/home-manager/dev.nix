@@ -39,7 +39,15 @@
     nss_latest
     nss_latest.tools
     nil
-    nixd
+    # shortcut: nixd 2.9.4 lacks LLVM's filesystem argument, remove when nixpkgs fixes compatibility.
+    (nixd.overrideAttrs (old: {
+      postPatch = (old.postPatch or "") + ''
+        substituteInPlace tools/nixd.cpp \
+          --replace-fail '"NIXD_FLAGS"' 'nullptr, "NIXD_FLAGS"'
+        substituteInPlace tools/nixd-attrset-eval.cpp \
+          --replace-fail '"NIXD_NIXPKGS_EVAL_FLAGS"' 'nullptr, "NIXD_NIXPKGS_EVAL_FLAGS"'
+      '';
+    }))
     alejandra
     ffmpeg
     imagemagick

@@ -27,8 +27,8 @@
       homebrew = {
         enable = true;
         taps = [
-          "Azure/homebrew-functions"
-          "Azure/kubelogin"
+          "azure/functions"
+          "azure/kubelogin"
           "hashicorp/tap"
           "anomalyco/tap"
           "stablyai/orca"
@@ -39,9 +39,8 @@
           "pinentry-mac"
           "kubernetes-cli"
           "k9s"
-          "azure-cli"
           "azure-functions-core-tools@4"
-          "Azure/kubelogin/kubelogin"
+          "azure/kubelogin/kubelogin"
           "hashicorp/tap/terraform"
           "anomalyco/tap/opencode-v2"
         ];
@@ -51,7 +50,7 @@
           "ghostty"
           "bruno"
           "claude"
-          "claude-code"
+          "claude-code@latest"
           "chatgpt"
           "codex"
           "copilot-cli"
@@ -72,6 +71,7 @@
           "visual-studio-code"
           "zed"
           "dotnet-sdk"
+          "azure-cli"
           "microsoft-auto-update"
           "microsoft-outlook"
           "microsoft-teams"
@@ -105,6 +105,15 @@
       # Disable nix management by nix-darwin as Determinate Nix is used
       nix.enable = false;
 
+      launchd.daemons.nix-store-gc.serviceConfig = {
+        UserName = "root";
+        ProgramArguments = [
+          "/nix/var/nix/profiles/default/bin/nix-collect-garbage"
+          "-d"
+        ];
+        StartCalendarInterval = { Weekday = 7; Hour = 3; Minute = 15; };
+      };
+
       # The platform the configuration will be used on.
       nixpkgs.hostPlatform = "aarch64-darwin";
       nixpkgs.config.allowUnfree = true;
@@ -115,8 +124,8 @@
         user = "${username}";
         trust = {
           taps = [
-            "Azure/homebrew-functions"
-            "Azure/kubelogin"
+            "azure/functions"
+            "azure/kubelogin"
             "hashicorp/tap"
             "anomalyco/tap"
             "stablyai/orca"
